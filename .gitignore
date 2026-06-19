@@ -1,0 +1,58 @@
+# Unity generated folders - do not commit these
+Library/
+Temp/
+Obj/
+obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+RecordedPlaySessions/
+UIElementsSchema/
+
+# Unity asset database caches
+/[Aa]ssets/AssetStoreTools*
+
+# Large binary / audio files - too big for git
+*.wav
+*.mp3
+*.ogg
+*.aif
+*.aiff
+
+# 3D source files
+*.blend
+*.blend1
+*.fbx
+*.max
+*.ma
+*.mb
+
+# Large textures / video
+*.psd
+*.tga
+*.exr
+*.mp4
+*.mov
+*.avi
+
+# Visual Studio
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+*.tmp
+
+# OS generated
+.DS_Store
+Thumbs.db
+Desktop.ini

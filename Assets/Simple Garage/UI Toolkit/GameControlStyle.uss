@@ -1,0 +1,4 @@
+:root {
+}
+
+/* Note: All button styles are applied via inline styles in GameControls.uxml */

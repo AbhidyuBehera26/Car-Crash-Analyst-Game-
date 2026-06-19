@@ -1,0 +1,192 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Simple%20Garage/UI%20Toolkit/GameControlStyle.uss?fileID=7433441132597879392&amp;guid=1894329033cd2d64aa6ec7bc0319fa10&amp;type=3#GameControlStyle"/>
+    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1;">
+        
+        <!-- Mobile Floating Toggle Button -->
+        <ui:Button name="MobileToggleDashboardBtn" text="DIAGNOSTIC TABLET" style="position: absolute; top: 40px; right: 40px; width: 220px; height: 60px; background-color: rgb(30, 80, 150); color: white; -unity-font-style: bold; font-size: 16px; border-radius: 12px; border-width: 2px; border-color: rgb(150, 200, 255); display: none;"/>
+
+        <!-- Dashboard Control Panel (Centered grid for mobile) -->
+        <ui:VisualElement name="Dashboard_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.7); display: none;">
+            <ui:VisualElement style="width: 550px; background-color: rgb(15, 15, 20); border-width: 2px; border-color: rgb(150, 150, 150); padding: 30px; border-radius: 15px;">
+                <ui:Label text="VEHICLE DIAGNOSTIC SUITE" style="color: white; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; border-bottom-width: 1px; border-bottom-color: white; padding-bottom: 20px; margin-bottom: 30px;"/>
+                
+                <ui:VisualElement style="flex-direction: row; justify-content: space-around; margin-bottom: 20px;">
+                    <ui:Button text="OBD II Connection" name="OBD_button" style="width: 220px; height: 100px; font-size: 18px; -unity-font-style: bold; background-color: rgb(40, 60, 80); color: white; border-radius: 10px;"/>
+                    <ui:Button text="DTC Analysis" name="DTC_Button" style="width: 220px; height: 100px; font-size: 18px; -unity-font-style: bold; background-color: rgb(40, 60, 80); color: white; border-radius: 10px;"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement style="flex-direction: row; justify-content: space-around; margin-bottom: 30px;">
+                    <ui:Button text="CAN Bus Network" name="CAN_Bus_Button" style="width: 220px; height: 100px; font-size: 18px; -unity-font-style: bold; background-color: rgb(40, 60, 80); color: white; border-radius: 10px;"/>
+                    <ui:Button text="BlackBox Data" name="BlackBox_recording" style="width: 220px; height: 100px; font-size: 18px; -unity-font-style: bold; background-color: rgb(40, 60, 80); color: white; border-radius: 10px;"/>
+                </ui:VisualElement>
+
+                <ui:Button name="CloseDashboardBtn" text="CLOSE SUITE" style="height: 50px; background-color: rgb(150, 40, 40); color: white; -unity-font-style: bold; border-radius: 8px; margin-bottom: 10px;"/>
+                <ui:Button name="QuitGameBtn" text="EXIT GAME APP" style="height: 50px; background-color: rgb(50, 50, 50); color: white; -unity-font-style: bold; border-radius: 8px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        
+        <!-- OBD Terminal UI (Hidden by default) -->
+        <ui:VisualElement name="OBD_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center;">
+            <ui:VisualElement style="width: 600px; height: 400px; background-color: rgb(10, 10, 10); border-width: 2px; border-color: rgb(50, 205, 50); padding: 20px;">
+                <ui:Label text="OBD-II DIAGNOSTIC LINK CONNECTOR" style="color: rgb(50, 205, 50); font-size: 20px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: rgb(50, 205, 50); padding-bottom: 10px; margin-bottom: 20px;"/>
+                <ui:ScrollView style="flex-grow: 1; max-height: 260px;">
+                    <ui:Label name="OBD_TerminalText" text="Waiting for connection..." style="color: rgb(50, 205, 50); font-size: 16px; white-space: normal;"/>
+                </ui:ScrollView>
+                <ui:Button name="OBD_CloseButton" text="CLOSE TERMINAL" style="display: none; width: 100%; background-color: rgb(50, 205, 50); color: black; font-size: 16px; -unity-font-style: bold; height: 40px; margin-top: 20px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- DTC Decrypter UI (Hidden by default) -->
+        <ui:VisualElement name="DTC_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center; flex-direction: row;">
+            
+            <!-- Left Side: Raw Codes List -->
+            <ui:VisualElement style="width: 300px; height: 500px; background-color: rgb(20, 20, 20); border-width: 2px; border-color: rgb(200, 50, 50); padding: 20px; margin-right: 20px;">
+                <ui:Label text="RAW EXTRACTED CODES" style="color: rgb(200, 50, 50); font-size: 18px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: rgb(200, 50, 50); padding-bottom: 10px; margin-bottom: 20px;"/>
+                <ui:Label text="&gt; P0300" style="color: rgb(255, 100, 100); font-size: 24px; margin-bottom: 15px; -unity-font-style: bold;"/>
+                <ui:Label text="&gt; U0100" style="color: rgb(255, 100, 100); font-size: 24px; margin-bottom: 15px; -unity-font-style: bold;"/>
+                <ui:Label text="&gt; B0021" style="color: rgb(255, 100, 100); font-size: 24px; margin-bottom: 15px; -unity-font-style: bold;"/>
+                <ui:Label text="&gt; C0200" style="color: rgb(255, 100, 100); font-size: 24px; margin-bottom: 15px; -unity-font-style: bold;"/>
+                <ui:VisualElement style="flex-grow: 1;"/>
+                <ui:Button name="DTC_CloseButton" class="button" text="EXIT DECRYPTER" style="position: relative; width: 100%; height: 40px; background-color: rgb(200, 50, 50); color: white; -unity-font-style: bold;"/>
+            </ui:VisualElement>
+
+            <!-- Right Side: Database Search Box -->
+            <ui:VisualElement style="width: 500px; height: 500px; background-color: rgb(20, 20, 20); border-width: 2px; border-color: rgb(50, 150, 255); padding: 20px;">
+                <ui:Label text="NATIONAL FAULT DATABASE" style="color: rgb(50, 150, 255); font-size: 18px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: rgb(50, 150, 255); padding-bottom: 10px; margin-bottom: 15px;"/>
+                <ui:Label text="Enter 5-digit code to decrypt:" style="color: white; margin-bottom: 5px;"/>
+                
+                <ui:VisualElement style="flex-direction: row; height: 40px; margin-bottom: 20px;">
+                    <ui:TextField name="DTC_InputField" style="flex-grow: 1; font-size: 20px; font-weight: bold;"/>
+                    <ui:Button name="DTC_SearchButton" text="SEARCH" style="width: 100px; background-color: rgb(50, 150, 255); color: white; -unity-font-style: bold; font-size: 16px;"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement style="background-color: rgb(10, 10, 10); flex-grow: 1; padding: 15px; border-width: 1px; border-color: rgb(50, 150, 255);">
+                    <ui:Label text="DECRYPTION RESULT:" style="color: rgb(150, 150, 150); margin-bottom: 10px; font-size: 12px;"/>
+                    <ui:Label name="DTC_ResultText" text="Awaiting input..." style="color: white; font-size: 16px; white-space: normal; -unity-font-style: bold;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- CAN Bus UI (Hidden by default) -->
+        <ui:VisualElement name="CAN_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center; flex-direction: column;">
+            
+            <ui:VisualElement style="width: 800px; height: 500px; background-color: rgb(15, 20, 30); border-width: 2px; border-color: rgb(100, 150, 255); padding: 20px;">
+                <ui:Label text="CAN BUS NETWORK TOPOLOGY" style="color: rgb(100, 150, 255); font-size: 22px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: rgb(100, 150, 255); padding-bottom: 15px; margin-bottom: 25px; -unity-text-align: middle-center;"/>
+                
+                <!-- Network Graphic Area -->
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 40px;">
+                    
+                    <!-- Left Nodes -->
+                    <ui:VisualElement style="justify-content: space-around; height: 100%;">
+                        <ui:Button name="CAN_Node_ECM" class="button" text="ECM&#10;(Engine)" style="position: relative; width: 140px; height: 80px; background-color: rgb(40, 60, 80); color: white; -unity-font-style: bold; font-size: 14px; border-radius: 10px; border-width: 2px; border-color: rgb(100, 150, 255);"/>
+                        <ui:Button name="CAN_Node_TCM" class="button" text="TCM&#10;(Transmission)" style="position: relative; width: 140px; height: 80px; background-color: rgb(40, 60, 80); color: white; -unity-font-style: bold; font-size: 14px; border-radius: 10px; border-width: 2px; border-color: rgb(100, 150, 255);"/>
+                    </ui:VisualElement>
+
+                    <!-- Central Gateway -->
+                    <ui:VisualElement style="justify-content: center; height: 100%;">
+                        <ui:Label text="CENTRAL GATEWAY" style="width: 160px; height: 60px; background-color: rgb(60, 80, 100); color: white; -unity-font-style: bold; -unity-text-align: middle-center; border-radius: 5px; border-width: 2px; border-color: white;"/>
+                    </ui:VisualElement>
+
+                    <!-- Right Nodes -->
+                    <ui:VisualElement style="justify-content: space-around; height: 100%;">
+                        <ui:Button name="CAN_Node_BCM" class="button" text="BCM&#10;(Body Control)" style="position: relative; width: 140px; height: 80px; background-color: rgb(40, 60, 80); color: white; -unity-font-style: bold; font-size: 14px; border-radius: 10px; border-width: 2px; border-color: rgb(100, 150, 255);"/>
+                        <ui:Button name="CAN_Node_ABS" class="button" text="ABS Module&#10;[ CRITICAL FAULT ]" style="position: relative; width: 140px; height: 80px; background-color: rgb(150, 30, 30); color: white; font-size: 12px; -unity-font-style: bold; border-radius: 10px; border-width: 3px; border-color: rgb(255, 50, 50);"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Data Output Console -->
+                <ui:VisualElement style="height: 100px; background-color: rgb(10, 10, 10); margin-top: 20px; border-width: 1px; border-color: rgb(100, 150, 255); padding: 10px;">
+                    <ui:Label name="CAN_ResultText" text="Select a network node to query its status..." style="color: rgb(100, 255, 100); font-size: 14px; white-space: normal; -unity-font-style: bold;"/>
+                </ui:VisualElement>
+
+                <ui:Button name="CAN_CloseButton" class="button" text="EXIT NETWORK MAP" style="position: relative; width: 100%; height: 40px; background-color: rgb(100, 150, 255); color: black; -unity-font-style: bold; margin-top: 15px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- BlackBox UI (Hidden by default) -->
+        <ui:VisualElement name="BlackBox_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center;">
+            <ui:VisualElement style="width: 700px; height: 450px; background-color: rgb(20, 20, 25); border-width: 2px; border-color: rgb(255, 150, 50); padding: 25px;">
+                <ui:Label text="EVENT DATA RECORDER (BLACKBOX)" style="color: rgb(255, 150, 50); font-size: 22px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: rgb(255, 150, 50); padding-bottom: 15px; margin-bottom: 30px; -unity-text-align: middle-center;"/>
+                
+                <!-- Telemetry Readouts -->
+                <ui:VisualElement style="flex-direction: row; justify-content: space-around; margin-bottom: 40px; background-color: rgb(10, 10, 10); padding: 20px; border-radius: 10px; border-width: 1px; border-color: rgb(100, 100, 100);">
+                    <ui:VisualElement style="align-items: center;">
+                        <ui:Label text="SPEED" style="color: white; font-size: 14px; margin-bottom: 5px;"/>
+                        <ui:Label name="BB_Speed" text="-- MPH" style="color: rgb(100, 255, 100); font-size: 28px; -unity-font-style: bold;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="align-items: center;">
+                        <ui:Label text="RPM" style="color: white; font-size: 14px; margin-bottom: 5px;"/>
+                        <ui:Label name="BB_RPM" text="----" style="color: rgb(100, 200, 255); font-size: 28px; -unity-font-style: bold;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="align-items: center;">
+                        <ui:Label text="THROTTLE" style="color: white; font-size: 14px; margin-bottom: 5px;"/>
+                        <ui:Label name="BB_Throttle" text="-- %" style="color: rgb(255, 200, 100); font-size: 28px; -unity-font-style: bold;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="align-items: center;">
+                        <ui:Label text="BRAKES" style="color: white; font-size: 14px; margin-bottom: 5px;"/>
+                        <ui:Label name="BB_Brake" text="OFF" style="color: rgb(200, 200, 200); font-size: 28px; -unity-font-style: bold;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Time Slider -->
+                <ui:Label name="BB_TimeLabel" text="Time to Impact: T - 5.0s" style="color: white; font-size: 18px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 15px;"/>
+                <ui:Slider name="BB_TimeSlider" low-value="0" high-value="50" value="0" direction="Horizontal" style="margin-bottom: 20px;"/>
+
+                <ui:Label text="[ DRAG SLIDER TO RECONSTRUCT CRASH TELEMETRY ]" style="color: rgb(150, 150, 150); font-size: 12px; -unity-font-style: italic; -unity-text-align: middle-center; flex-grow: 1;"/>
+
+                <ui:Button name="BB_CloseButton" class="button" text="EXIT BLACKBOX" style="position: relative; width: 100%; height: 40px; background-color: rgb(255, 150, 50); color: black; -unity-font-style: bold; margin-top: 15px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Briefing Mission Panel (Instruction Table) -->
+        <ui:VisualElement name="Briefing_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.9); align-items: center; justify-content: center;">
+            <ui:VisualElement style="width: 800px; background-color: rgb(20, 25, 30); border-width: 2px; border-color: rgb(50, 150, 255); padding: 50px; border-radius: 10px;">
+                <ui:Label text="CAR FORENSIC CENTER" style="color: rgb(100, 200, 255); font-size: 32px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 30px; border-bottom-width: 1px; border-bottom-color: rgb(100, 200, 255); padding-bottom: 20px;"/>
+                <ui:Label text="MISSION OBJECTIVE:" style="color: rgb(200, 200, 200); font-size: 24px; margin-bottom: 15px; -unity-font-style: bold;"/>
+                <ui:Label text="1. Use the on-screen joystick to approach the damaged vehicle.&#10;&#10;2. Tap the 'DIAGNOSTIC TABLET' icon in the corner to access your suite.&#10;&#10;3. Establish an OBD II connection, then use the Decrypter, Network Map, and BlackBox to extract evidence of sabotage or mechanical failure." style="color: white; font-size: 22px; white-space: normal; margin-bottom: 40px;"/>
+                
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                    <ui:Button name="BriefingQuitBtn" text="EXIT APP" style="flex-grow: 0.3; height: 60px; font-size: 20px; -unity-font-style: bold; background-color: rgb(100, 40, 40); color: white; border-radius: 8px;"/>
+                    <ui:Button name="AcceptMissionBtn" text="START MISSION" style="flex-grow: 0.6; height: 60px; font-size: 24px; -unity-font-style: bold; background-color: rgb(50, 150, 255); color: white; border-radius: 8px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ═══ INVESTIGATION COMPLETE PANEL ═══ -->
+        <ui:VisualElement name="Completion_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.95); align-items: center; justify-content: center; display: none;">
+            <ui:VisualElement style="width: 820px; background-color: rgb(8, 18, 8); border-width: 3px; border-color: rgb(50, 220, 80); padding: 50px; border-radius: 15px;">
+
+                <!-- Header -->
+                <ui:Label text="&#10003;  INVESTIGATION COMPLETE" style="color: rgb(50, 220, 80); font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 8px;"/>
+                <ui:Label text="AUTOMOTIVE FORENSICS — CLOSED" style="color: rgb(150, 150, 150); font-size: 16px; -unity-text-align: middle-center; margin-bottom: 30px; padding-bottom: 20px; border-bottom-width: 1px; border-bottom-color: rgb(50, 220, 80);"/>
+
+                <!-- Evidence Summary -->
+                <ui:Label text="EVIDENCE COLLECTED:" style="color: rgb(255, 200, 50); font-size: 20px; -unity-font-style: bold; margin-bottom: 12px;"/>
+                <ui:Label text="&#10003;  OBD-II Connection — ECU data successfully extracted (VIN: WBA4928X912Z09)" style="color: rgb(180, 255, 180); font-size: 17px; margin-bottom: 8px; white-space: normal;"/>
+                <ui:Label text="&#10003;  DTC Analysis — 4 critical fault codes identified: P0300, U0100, B0021, C0200" style="color: rgb(180, 255, 180); font-size: 17px; margin-bottom: 8px; white-space: normal;"/>
+                <ui:Label text="&#10003;  CAN Bus Network — ABS module confirmed OFFLINE with short-to-ground fault" style="color: rgb(180, 255, 180); font-size: 17px; margin-bottom: 8px; white-space: normal;"/>
+                <ui:Label text="&#10003;  BlackBox Data — Telemetry shows engine misfire at T-1.9s, brakes applied but ineffective" style="color: rgb(180, 255, 180); font-size: 17px; margin-bottom: 25px; white-space: normal;"/>
+
+                <!-- Verdict -->
+                <ui:Label text="ANALYST VERDICT:" style="color: rgb(255, 100, 100); font-size: 20px; -unity-font-style: bold; margin-bottom: 12px;"/>
+                <ui:Label text="The crash was caused by a cascading mechanical failure. The Left Front Wheel Speed Sensor (DTC C0200) suffered a short-to-ground, disabling the ABS module entirely. When the engine began misfiring (DTC P0300) at T-1.9s, the driver lost control and applied the brakes — but with ABS offline, the wheels locked and the vehicle could not stop. The passenger airbag additionally failed to deploy due to a severed circuit (DTC B0021). This incident is consistent with deliberate tampering." style="color: white; font-size: 17px; white-space: normal; margin-bottom: 35px;"/>
+
+                <!-- Exit Button -->
+                <ui:Button name="Completion_ExitBtn" text="CLOSE CASE AND EXIT" style="height: 60px; font-size: 22px; -unity-font-style: bold; background-color: rgb(50, 220, 80); color: black; border-radius: 10px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ═══ QUIT CONFIRMATION PANEL ═══ -->
+        <ui:VisualElement name="QuitConfirm_Panel" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.85); align-items: center; justify-content: center; display: none;">
+            <ui:VisualElement style="width: 480px; background-color: rgb(25, 15, 15); border-width: 2px; border-color: rgb(200, 60, 60); padding: 45px; border-radius: 12px; align-items: center;">
+                <ui:Label text="EXIT GAME?" style="color: rgb(255, 80, 80); font-size: 32px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 15px;"/>
+                <ui:Label text="Your investigation progress will not be saved." style="color: rgb(200, 200, 200); font-size: 18px; -unity-text-align: middle-center; white-space: normal; margin-bottom: 35px;"/>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; width: 100%;">
+                    <ui:Button name="QuitConfirm_NoBtn"  text="CANCEL" style="flex-grow: 0.45; height: 55px; font-size: 20px; -unity-font-style: bold; background-color: rgb(50, 50, 60); color: white; border-radius: 8px;"/>
+                    <ui:Button name="QuitConfirm_YesBtn" text="YES, EXIT" style="flex-grow: 0.45; height: 55px; font-size: 20px; -unity-font-style: bold; background-color: rgb(200, 50, 50); color: white; border-radius: 8px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
